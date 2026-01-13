@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>您已被入侵</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #00ff00;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 4rem;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    }
+
+    .terminal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      height: 50%;
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #00ff00;
+      box-shadow: 0 0 20px #00ff00;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .terminal-text {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .blink {
+      display: inline-block;
+      width: 10px;
+      height: 20px;
+      background: #00ff00;
+      margin-left: 5px;
+      animation: blink 0.5s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-10px, 5px); }
+      50% { transform: translate(10px, -5px); }
+      75% { transform: translate(-5px, -10px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .glitch {
+      text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 20px #00ff00;
+      animation: glitch 1s infinite;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="glitch">您已被入侵</h1>
+  <div class="terminal">
+    <div class="terminal-text" id="terminal-text">
+      <span>正在连接到服务器...</span><br>
+      <span>权限验证中...</span><br>
+      <span>文件系统已被控制。</span><br>
+      <span>正在下载数据...</span><br>
+      <span>警告：您的系统已被黑客控制。</span><br>
+      <span>正在删除重要文件...</span><br>
+      <span>请立即断开网络连接。</span><br>
+    </div>
+    <div class="blink"></div>
+  </div>
+
+  <script>
+    const terminalText = document.getElementById('terminal-text');
+    const messages = [
+      "正在连接到服务器...",
+      "权限验证中...",
+      "文件系统已被控制。",
+      "正在下载数据...",
+      "警告：您的系统已被黑客控制。",
+      "正在删除重要文件...",
+      "请立即断开网络连接。"
+    ];
+
+    let index = 0;
+
+    function typeEffect() {
+      if (index < messages.length) {
+        const newLine = document.createElement('span');
+        newLine.textContent = messages[index];
+        terminalText.appendChild(newLine);
+        terminalText.appendChild(document.createElement('br'));
+        index++;
+        setTimeout(typeEffect, 1000);
+      }
+    }
+
+    typeEffect();
+  </script>
+</body>
+</html>
